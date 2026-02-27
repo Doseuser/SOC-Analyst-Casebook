@@ -1,0 +1,22 @@
+## Alert Context
+Multiple failed login attempts detected on a workstation.
+
+## Data Reviewed
+- Windows Security Log (Event ID 4625)
+- Source IP correlation
+- Logon Type analysis
+
+## Investigation Steps
+1. Verified frequency of failures.
+2. Checked if attempts targeted single or multiple accounts.
+3. Reviewed if any successful login followed failures.
+4. Compared activity against normal user behavior.
+
+## Findings
+Pattern consistent with password guessing activity.
+
+## Analyst Decision
+Escalate as suspicious authentication activity.
+
+## MITRE ATT&CK Mapping
+T1110 – Brute Force
