@@ -1,0 +1,32 @@
+# Investigating Repeated Failed Logons
+
+## Alert Context
+Multiple failed authentication attempts were observed on a Windows workstation within a short time window.
+
+## Data Sources Reviewed
+- Windows Security Log
+- Event ID 4625 (Failed Logon)
+- Event ID 4624 (Successful Logon)
+- Source workstation and IP fields
+
+## Investigation Steps
+1. Identified high frequency of Event ID 4625 targeting a single user account.
+2. Checked Logon Type to determine if attempts were network-based.
+3. Reviewed timestamps to detect automation patterns.
+4. Verified whether a successful login (4624) occurred after failures.
+5. Compared behavior against expected user activity.
+
+## Findings
+The failures occurred in rapid succession and followed a consistent pattern, which is not typical of normal user behavior.  
+This activity may indicate password guessing or brute-force attempts.
+
+## Analyst Assessment
+Marked as **suspicious authentication activity** requiring escalation for further review.
+
+## MITRE ATT&CK Reference
+T1110 – Brute Force
+
+## Recommended Action
+- Monitor account for additional activity
+- Validate source host legitimacy
+- Consider temporary account protection measures
